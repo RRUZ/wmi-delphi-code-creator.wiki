@@ -1,6 +1,6 @@
 ![](http://dl.dropbox.com/u/12733424/Blog/Delphi%20Wmi%20Code%20Creator/Images%20Wiki/OxygeneCode_Generator.PNG)
 
-Sample of code generated to access the Win32\_DiskDrive WMI class
+Sample of code generated to access the [Win32\_DiskDrive](https://msdn.microsoft.com/en-us/library/aa394132%28v=vs.85%29.aspx) WMI class
 ```delphi
 namespace GetWMI_Info;
 
@@ -70,7 +70,7 @@ end.
 
 ```
 
-Sample of generated code to listen the InstanceCreationEvent and Win32\_Process WMI class.
+Sample of generated code to listen the [InstanceCreationEvent](https://msdn.microsoft.com/en-us/library/aa394649(v=vs.85).aspx) and [Win32\_Process](https://msdn.microsoft.com/en-us/library/aa394372(v=vs.85).aspx) WMI class.
 
 ```delphi
 namespace GetWMI_Info;
@@ -236,5 +236,3 @@ The Oxygene/Delphi prism code generator included in the WDCC has the next featur
 <li>The Delphi Prism/Oxygene generated code is compatible with all the versions up to 4.0.23.741 (in newer versions must work too)</li>
 <li>Open the generated Delphi Prism code directly in Visual Studio 2008, <a href='http://www.microsoft.com/visualstudio/en-us'>Visual Studio</a> 2010-2013 or <a href='http://monodevelop.com/'>MonoDevelop</a>.</li>
 </lu>
-
-![](http://dl.dropbox.com/u/12733424/Blog/Delphi%20Wmi%20Code%20Creator/Images%20Wiki/OxygeneCode_Compiler.PNG)
