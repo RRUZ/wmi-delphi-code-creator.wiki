@@ -1,5 +1,3 @@
-![](http://dl.dropbox.com/u/12733424/Blog/Delphi%20Wmi%20Code%20Creator/Images%20Wiki/MSCppCode_Generator.PNG)
-
 The Microsoft C++ code generator included in the WDCC has the next features
 <lu>
  <li>Code formatter</li>
@@ -9,7 +7,7 @@ The Microsoft C++ code generator included in the WDCC has the next features
  <li> Compile the generated C++ code using any of the C++ compilers detected by the tool or using VS (devenv.com)<br>
 <a href='http://dl.dropbox.com/u/12733424/Blog/Delphi%20Wmi%20Code%20Creator/Images%20Wiki/MSCppCode_Compiler.PNG'>http://dl.dropbox.com/u/12733424/Blog/Delphi%20Wmi%20Code%20Creator/Images%20Wiki/MSCppCode_Compiler.PNG</a></li></ul>
 
-Sample of C++ code generated to accesss the Win32_Session WMI class
+Sample of C++ code generated to access the [Win32_Session](https://msdn.microsoft.com/en-us/library/aa394422(v=vs.85).aspx) WMI class
 
 ```cpp
 #include "stdafx.h"
@@ -356,7 +354,7 @@ int main(int argc, char* argv[])
 }
 ```
 
-Sample of C++ code generated to listen the InstanceCreationEvent and the Win32_Process class.
+Sample of C++ code generated to listen the [InstanceCreationEvent](https://msdn.microsoft.com/en-us/library/aa394649(v=vs.85).aspx) and the [Win32_Process](https://msdn.microsoft.com/en-us/library/aa394372(v=vs.85).aspx) class.
 
 ```cpp
 #include "stdafx.h"
@@ -652,7 +650,7 @@ int main(int argc, char* argv[])
 }
 ```
 
-Sample of C++ code generated to execute the Create method of the Win32_process WMI class<br>
+Sample of C++ code generated to execute the Create method of the [Win32_Process](https://msdn.microsoft.com/en-us/library/aa394372(v=vs.85).aspx) WMI class.
 
 ```cpp
 #include "stdafx.h"
