@@ -1,5 +1,3 @@
-![](http://dl.dropbox.com/u/12733424/Blog/Delphi%20Wmi%20Code%20Creator/Images%20Wiki/BorlandCppCode_Generator.PNG)
-
 The C++ Builder code generator included in the WDCC has the next features
 
 <lu>
@@ -11,7 +9,7 @@ The C++ Builder code generator included in the WDCC has the next features
 
 ![](http://dl.dropbox.com/u/12733424/Blog/Delphi%20Wmi%20Code%20Creator/Images%20Wiki/BorlandCppCode_Compiler.PNG)
 
-Sample of C++ Builder code generated to access Win32\_SMBIOSMemory the WMI class
+Sample of C++ Builder code generated to access [Win32\_SMBIOSMemory](https://msdn.microsoft.com/en-us/library/aa394452%28v=vs.85%29.aspx) the WMI class
 
 ```cpp
 #pragma hdrstop
@@ -315,7 +313,7 @@ int main(int argc, char* argv[])
 }
 ```
 
-Sample of C++Builder generated code to execute the Create method of the Win32\_Process class
+Sample of C++Builder generated code to execute the Create method of the [Win32\_Process](https://msdn.microsoft.com/en-us/library/aa394372(v=vs.85).aspx) class
 
 ```cpp
 #include "stdafx.h"
@@ -607,7 +605,7 @@ int main(int argc, char* argv[])
 }
 ```
 
-Sample of C++ Builder code generated to listen the InstanceCreationEvent and the Win32\_Process WMI class
+Sample of C++ Builder code generated to listen the [InstanceCreationEvent](https://msdn.microsoft.com/en-us/library/aa394649(v=vs.85).aspx) and the [Win32\_Process](https://msdn.microsoft.com/en-us/library/aa394372(v=vs.85).aspx) WMI class
 
 ```cpp
 #pragma hdrstop
