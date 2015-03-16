@@ -1,5 +1,3 @@
-![](http://dl.dropbox.com/u/12733424/Blog/Delphi%20Wmi%20Code%20Creator/Images%20Wiki/CSharpCode_Generator.PNG)
-
 The C# code generator included in the WDCC has the next features
 <lu>
 <li>Automatic detection of these IDE's VS2008, VS2010, VS11, VS2013</li>
@@ -13,7 +11,7 @@ The C# code generator included in the WDCC has the next features
 ![](http://dl.dropbox.com/u/12733424/Blog/Delphi%20Wmi%20Code%20Creator/Images%20Wiki/CSharpCode_Compiler.PNG)
 
 
-Sample of code generated to access the Win32\_Process WMI class
+Sample of code generated to access the [Win32\_Process](https://msdn.microsoft.com/en-us/library/aa394372(v=vs.85).aspx) WMI class
 ```csharp
 using System;
 using System.Collections.Generic;
@@ -70,7 +68,7 @@ namespace GetWMI_Info
 ```
 
 
-Sample of C# code generated to execute the Create method of the Win32\_Process WMI class.
+Sample of C# code generated to execute the _Create _method of the [Win32\_Process](https://msdn.microsoft.com/en-us/library/aa394372(v=vs.85).aspx) WMI class.
 
 ```csharp
 using System;
@@ -134,7 +132,7 @@ namespace GetWMI_Info
 }
 ```
 
-Sample of C# code generated to listen the InstanceCreationEvent and Win32\_Process class.
+Sample of C# code generated to listen the [InstanceCreationEvent](https://msdn.microsoft.com/en-us/library/aa394649(v=vs.85).aspx) and [Win32\_Process](https://msdn.microsoft.com/en-us/library/aa394372(v=vs.85).aspx) class.
 
 ```csharp
 using System;
