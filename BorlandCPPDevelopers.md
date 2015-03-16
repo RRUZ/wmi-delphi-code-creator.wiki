@@ -317,7 +317,7 @@ int main(int argc, char* argv[])
 
 Sample of C++Builder generated code to execute the Create method of the Win32\_Process class
 
-```
+```cpp
 #include "stdafx.h"
 #define _WIN32_DCOM
 #include <iostream>
@@ -609,7 +609,7 @@ int main(int argc, char* argv[])
 
 Sample of C++ Builder code generated to listen the InstanceCreationEvent and the Win32\_Process WMI class
 
-```
+```cpp
 #pragma hdrstop
 #include <iostream>
 #include <conio.h>
