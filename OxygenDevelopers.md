@@ -1,0 +1,240 @@
+![](http://dl.dropbox.com/u/12733424/Blog/Delphi%20Wmi%20Code%20Creator/Images%20Wiki/OxygeneCode_Generator.PNG)
+
+Sample of code generated to access the Win32\_DiskDrive WMI class
+```delphi
+namespace GetWMI_Info;
+
+interface
+uses
+  System,
+  System.Management,
+  System.Text;
+
+type
+    ConsoleApp = class
+    private
+        class method GetWin32_DiskDriveInfo;
+    public
+        class method Main;
+    end;
+
+implementation
+
+class method ConsoleApp.Main;
+begin
+ try
+    GetWin32_DiskDriveInfo;    
+ except on E: Exception do
+  Console.WriteLine(String.Format('{0} Trace {1}', E.Message, E.StackTrace));
+ end;
+ Console.WriteLine('Press Enter to exit');
+ Console.Read();
+end;
+
+// The Win32_DiskDrive class represents a physical disk drive as seen by a computer running the Win32 operating system. Any interface to a Win32 physical disk drive is a descendent (or member) of this class. The features of the disk drive seen through this object correspond to the logical and management characteristics of the drive. In some cases, this may not reflect the actual physical characteristics of the device. Any object based on another logical device would not be a member of this class.
+// Example: IDE Fixed Disk.
+
+class method ConsoleApp.GetWin32_DiskDriveInfo;
+const
+  sComputerName = 'localhost';
+var
+  Searcher : ManagementObjectSearcher;
+  Scope    : ManagementScope;
+  Conn     : ConnectionOptions;  
+  Query    : ObjectQuery; 
+begin
+  Conn := new ConnectionOptions();
+  if sComputerName<>'localhost' then
+  begin
+    Conn.Username  := '';
+    Conn.Password  := '';
+    Conn.Authority := 'ntlmdomain:DOMAIN';
+    Scope := New ManagementScope(String.Format('\\{0}\root\CIMV2',sComputerName), Conn);
+  end
+  else
+  Scope := New ManagementScope(String.Format('\\{0}\root\CIMV2',sComputerName), nil);
+  
+  Scope.Connect();
+  Query := New ObjectQuery('SELECT * FROM Win32_DiskDrive'); 				
+  Searcher := new ManagementObjectSearcher(Scope, Query);
+    for WmiObject : ManagementObject  in Searcher.Get() do
+    begin
+     Console.WriteLine('{0,-35} {1,-40}','Index',WmiObject['Index']);// Uint32
+     Console.WriteLine('{0,-35} {1,-40}','Manufacturer',WmiObject['Manufacturer']);// String
+     Console.WriteLine('{0,-35} {1,-40}','MaxBlockSize',WmiObject['MaxBlockSize']);// Uint64
+	
+     Console.WriteLine('');
+    end;
+end;
+end.
+
+```
+
+Sample of generated code to listen the InstanceCreationEvent and Win32\_Process WMI class.
+
+```delphi
+namespace GetWMI_Info;
+
+interface
+
+uses
+    System.Management;
+
+type
+  ConsoleApp = class
+  public
+    class method Main(args: array of string);
+    class method WmiEventHandler(sender: System.Object; e: EventArrivedEventArgs);
+  end;
+
+implementation
+
+
+class method ConsoleApp.WmiEventHandler(sender: System.Object; e: EventArrivedEventArgs);
+begin  
+  Console.WriteLine('TargetInstance.CommandLine : '  + ManagementBaseObject(e.NewEvent['TargetInstance'])['CommandLine']);
+  Console.WriteLine('TargetInstance.Name : '         + ManagementBaseObject(e.NewEvent['TargetInstance'])['Name']);
+  
+end;
+
+
+class method ConsoleApp.Main(args: array of string);
+const
+  sComputerName = 'localhost';
+var
+  WmiQuery: String;
+  Conn    : ConnectionOptions;
+  Scope   : System.Management.ManagementScope;
+  Watcher : ManagementEventWatcher;
+begin
+  Console.WriteLine('Listening Wmi Event - Press enter to exit');
+  try
+      
+	Conn  := new ConnectionOptions();
+    if sComputerName<>'localhost' then
+    begin
+      Conn.Username  := '';
+      Conn.Password  := '';
+      Conn.Authority := 'ntlmdomain:DOMAIN';
+      Scope := New ManagementScope(String.Format('\\{0}\root\CIMV2',sComputerName), Conn);
+    end
+    else
+    Scope := New ManagementScope(String.Format('\\{0}\root\CIMV2',sComputerName), nil);
+    Scope.Connect();
+	
+      WmiQuery:='Select * From __InstanceCreationEvent Within 1 '+
+        'Where TargetInstance ISA "Win32_Process" ';
+
+      Watcher := new ManagementEventWatcher(Scope, new EventQuery(WmiQuery));
+      Watcher.EventArrived += new EventArrivedEventHandler(WmiEventHandler);
+      Watcher.Start();
+	  Console.Read();
+      Watcher.Stop();
+ except on  E: Exception do
+    begin
+      Console.WriteLine('An error occurred while trying to execute the WMI event: '+E.Message);
+      Console.WriteLine('Trace '+E.StackTrace );
+	  Console.Read();
+    end;
+ end;
+end;
+
+end.
+```
+
+Sample of code generated to execute the Create method of the Win32\_Process WMI class.
+
+```delphi
+namespace GetWMI_Info;
+
+interface
+uses
+  System,
+  System.Management,
+  System.Text;
+
+type
+    ConsoleApp = class
+    private
+        class method Invoke_Win32_Process_Create;
+    public
+        class method Main;
+    end;
+
+implementation
+
+// The Create method creates a new process. 
+// The method returns an integer value that can be interpretted as follows: 
+// 0 - Successful completion.
+// 2 - The user does not have access to the requested information.
+// 3 - The user does not have sufficient privilge.
+// 8 - Unknown failure.
+// 9 - The path specified does not exist.
+// 21 - The specified parameter is invalid.
+// Other - For integer values other than those listed above, refer to Win32 error code documentation.
+
+class method ConsoleApp.Invoke_Win32_Process_Create;
+const
+  sComputerName = 'localhost';
+var
+  ClassInstance  : ManagementClass;
+  inParams       : ManagementBaseObject; 
+  outParams      : ManagementBaseObject; 
+  Scope          : ManagementScope;
+  Conn           : ConnectionOptions;   
+  Path           : ManagementPath;
+  Options        : ObjectGetOptions;
+begin
+  Conn := new ConnectionOptions();
+  if sComputerName<>'localhost' then
+  begin
+    Conn.Username  := '';
+    Conn.Password  := '';
+    Conn.Authority := 'ntlmdomain:DOMAIN';
+    Scope := New ManagementScope(String.Format('\\{0}\root\CIMV2',sComputerName), Conn);
+  end
+  else
+  Scope := New ManagementScope(String.Format('\\{0}\root\CIMV2',sComputerName), nil);
+  Scope.Connect();
+  
+  Options := New ObjectGetOptions();
+  Path    := New ManagementPath('Win32_Process');
+  ClassInstance := New ManagementClass(scope, Path, Options);
+  inParams       := classInstance.GetMethodParameters('Create');
+  inParams['CommandLine']:='notepad.exe';
+  
+  outParams      := classInstance.InvokeMethod('Create', inParams ,nil);
+  Console.WriteLine('{0,-35} {1,-40}','ProcessId',outParams['ProcessId']);
+  Console.WriteLine('{0,-35} {1,-40}','ReturnValue',outParams['ReturnValue']);
+
+end;
+
+
+class method ConsoleApp.Main;
+begin
+ try
+    Invoke_Win32_Process_Create;
+ except on  E: Exception do
+   begin
+     Console.WriteLine('An error occurred while trying to execute the WMI method: '+E.ToString());
+     Console.WriteLine('Trace '+E.StackTrace);
+   end;
+ end;
+ Console.WriteLine('Press Enter to exit');
+ Console.Read();
+end;
+
+
+end.
+```
+
+
+The Oxygene/Delphi prism code generator included in the WDCC has the next features
+
+<lu>
+<li>The Code generated support local and remote WMI connections</li>
+<li>The Delphi Prism/Oxygene generated code is compatible with all the versions up to 4.0.23.741 (in newer versions must work too)</li>
+<li>Open the generated Delphi Prism code directly in Visual Studio 2008, <a href='http://www.microsoft.com/visualstudio/en-us'>Visual Studio</a> 2010-2013 or <a href='http://monodevelop.com/'>MonoDevelop</a>.</li>
+</lu>
+
+![](http://dl.dropbox.com/u/12733424/Blog/Delphi%20Wmi%20Code%20Creator/Images%20Wiki/OxygeneCode_Compiler.PNG)
