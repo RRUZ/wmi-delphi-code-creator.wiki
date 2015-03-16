@@ -361,16 +361,9 @@ end.
 # Features #
 <lu>
  <li>The Delphi code generated is compatible with Delphi 7, 2005, BDS/Turbo 2006 and RAD Studio 2007, 2009, 2010, XE-XE7.</li>
-
-![](http://dl.dropbox.com/u/12733424/Blog/Delphi%20Wmi%20Code%20Creator/Images%20Wiki/DelphiCode_Compiler.PNG)
  <li>Code formatter</li>
  <li>The Code generated support local and remote WMI connections</li>
  <li>Open the generated Delphi code in any of these  <a href='http://www.embarcadero.com/products/delphi'>Delphi</a> IDE's 7, 2005, BDS/Turbo 2006 and RAD Studio 2007, 2009, 2010, XE-XE7</li>
  <li>Compile and Run the generated Delphi code using any of these compilers  <a href='http://www.embarcadero.com/products/delphi'>Delphi</a> 7, 2005, BDS/Turbo 2006 and RAD Studio 2007, 2009, 2010, XE-XE7</li>
+ <li>Selection of method used to generate delphi code</li>
 </lu>
-
-![](http://dl.dropbox.com/u/12733424/Blog/Delphi%20Wmi%20Code%20Creator/Images%20Wiki/DelphiCode_Generator.PNG)
-
-<li>Selection of method used to generate delphi code</li>
-
-![](http://dl.dropbox.com/u/12733424/Blog/Delphi%20Wmi%20Code%20Creator/Images%20Wiki/DelphiCode_Settings.PNG)
