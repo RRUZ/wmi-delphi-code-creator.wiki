@@ -1,5 +1,3 @@
-![](http://dl.dropbox.com/u/12733424/Blog/Delphi%20Wmi%20Code%20Creator/Images%20Wiki/OxygeneCode_Generator.PNG)
-
 Sample of code generated to access the [Win32\_DiskDrive](https://msdn.microsoft.com/en-us/library/aa394132%28v=vs.85%29.aspx) WMI class
 ```delphi
 namespace GetWMI_Info;
