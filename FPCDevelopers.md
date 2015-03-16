@@ -1,6 +1,4 @@
-![](http://dl.dropbox.com/u/12733424/Blog/Delphi%20Wmi%20Code%20Creator/Images%20Wiki/FPCCode_Generator.PNG)
-
-Sample of code generated to access the Win32\_DiskDrive WMI class
+Sample of code generated to access the [Win32\_DiskDrive](https://msdn.microsoft.com/en-us/library/aa394132%28v=vs.85%29.aspx) WMI class
 ```delphi
 {$mode objfpc} {$H+}
 
@@ -62,7 +60,7 @@ begin
 end.
 ```
 
-Sample of code generated to execute the Create method of the Win32\_Process WMI class.
+Sample of code generated to execute the _Create_ method of the [Win32\_Process](https://msdn.microsoft.com/en-us/library/aa394372(v=vs.85).aspx) WMI class.
 
 ```delphi
 {$mode objfpc} {$H+}
@@ -125,7 +123,7 @@ end.
 ```
 
 
-Sample of code generated to listen the InstanceCreationEvent and the Win32\_Process WMI class.
+Sample of code generated to listen the [InstanceCreationEvent](https://msdn.microsoft.com/en-us/library/aa394649(v=vs.85).aspx) and the [Win32\_Process](https://msdn.microsoft.com/en-us/library/aa394372(v=vs.85).aspx) WMI class.
 
 ```delphi
 {$mode objfpc} {$H+}
@@ -318,7 +316,7 @@ end.
 ```
 
 
-The FPC code generator included in the WDCC has the next features
+The FPC code generator included in the WDCC project has the next features
 
 <lu>
 <li>The Free Pascal code generated is compatible with these compiler versions 2.4.2, 2.4.4</li>
