@@ -1,5 +1,4 @@
-![](http://dl.dropbox.com/u/12733424/Blog/Delphi%20Wmi%20Code%20Creator/Images%20Wiki/embarcadero-delphi_s.png)
-The Delphi code generator included in the WDCC can generate delphi code using
+The Delphi code generator included in the WDCC can generate Delphi code using
 
 # Late binding #
 ```delphi
