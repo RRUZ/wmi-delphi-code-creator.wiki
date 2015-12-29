@@ -364,6 +364,6 @@ end.
  <li>Code formatter</li>
  <li>The Code generated support local and remote WMI connections</li>
  <li>Open the generated Delphi code in any of these  <a href='http://www.embarcadero.com/products/delphi'>Delphi</a> IDE's 7, 2005, BDS/Turbo 2006 and RAD Studio 2007, 2009, 2010, XE-XE8</li>
- <li>Compile and Run the generated Delphi code using any of these compilers  <a href='http://www.embarcadero.com/products/delphi'>Delphi</a> 7, 2005, BDS/Turbo 2006 and RAD Studio 2007, 2009, 2010, XE-XE8</li>
- <li>Selection of method used to generate delphi code</li>
+ <li>Compile and Run the generated Delphi code using any of these compilers  <a href='http://www.embarcadero.com/products/delphi'>Delphi</a> 7, 2005, BDS/Turbo 2006 and RAD Studio 2007, 2009, 2010, XE-XE8, 10 Seattle</li>
+ <li>Selection of method used to generate Delphi code</li>
 </lu>
