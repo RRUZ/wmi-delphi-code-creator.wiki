@@ -15,33 +15,31 @@ uses
 // The Win32_DiskDrive class represents a physical disk drive as seen by a computer running the Win32 operating system. Any interface to a Win32 physical disk drive is a descendent (or member) of this class. The features of the disk drive seen through this object correspond to the logical and management characteristics of the drive. In some cases, this may not reflect the actual physical characteristics of the device. Any object based on another logical device would not be a member of this class.
 // Example: IDE Fixed Disk.
 
-procedure  GetWin32_DiskDriveInfo;
+procedure GetWin32_DiskDriveInfo;
 const
-  WbemUser            ='';
-  WbemPassword        ='';
-  WbemComputer        ='localhost';
+  WbemUser = '';
+  WbemPassword = '';
+  WbemComputer = 'localhost';
   wbemFlagForwardOnly = $00000020;
 var
-  FSWbemLocator : OLEVariant;
-  FWMIService   : OLEVariant;
+  FSWbemLocator: OLEVariant;
+  FWMIService: OLEVariant;
   FWbemObjectSet: OLEVariant;
-  FWbemObject   : OLEVariant;
-  oEnum         : IEnumvariant;
-  iValue        : LongWord;
+  FWbemObject: OLEVariant;
+  oEnum: IEnumvariant;
+  iValue: LongWord;
 begin;
   FSWbemLocator := CreateOleObject('WbemScripting.SWbemLocator');
-  FWMIService   := FSWbemLocator.ConnectServer(WbemComputer, 'root\CIMV2', WbemUser, WbemPassword);
+  FWMIService := FSWbemLocator.ConnectServer(WbemComputer, 'root\CIMV2', WbemUser, WbemPassword);
   FWbemObjectSet:= FWMIService.ExecQuery('SELECT * FROM Win32_DiskDrive','WQL',wbemFlagForwardOnly);
-  oEnum         := IUnknown(FWbemObjectSet._NewEnum) as IEnumVariant;
+  oEnum := IUnknown(FWbemObjectSet._NewEnum) as IEnumVariant;
   while oEnum.Next(1, FWbemObject, iValue) = 0 do
   begin
-    Writeln(Format('DeviceID    %s',[String(FWbemObject.DeviceID)]));// String
-	    
+    Writeln(Format('DeviceID    %s', [String(FWbemObject.DeviceID)]));// String 
     Writeln('');
-    FWbemObject:=Unassigned;
+    FWbemObject := Unassigned;
   end;
 end;
-
 
 begin
  try
@@ -74,35 +72,33 @@ uses
   WbemScripting_TLB,
   Variants;
   
-
-    
 // The Win32_DiskDrive class represents a physical disk drive as seen by a computer running the Win32 operating system. Any interface to a Win32 physical disk drive is a descendent (or member) of this class. The features of the disk drive seen through this object correspond to the logical and management characteristics of the drive. In some cases, this may not reflect the actual physical characteristics of the device. Any object based on another logical device would not be a member of this class.
 // Example: IDE Fixed Disk.
 
 procedure  GetWin32_DiskDriveInfo;
 const
-  WbemUser            ='';
-  WbemPassword        ='';
-  WbemComputer        ='localhost';
+  WbemUser = '';
+  WbemPassword = '';
+  WbemComputer = 'localhost';
   wbemFlagForwardOnly = $00000020;
 var
-  FSWbemLocator : ISWbemLocator;
-  FWMIService   : ISWbemServices;
+  FSWbemLocator: ISWbemLocator;
+  FWMIService: ISWbemServices;
   FWbemObjectSet: ISWbemObjectSet;
-  FWbemObject   : ISWbemObject;
+  FWbemObject: ISWbemObject;
   FWbemPropertySet: ISWbemPropertySet; 
-  TempObj         : OleVariant;  
-  oEnum         : IEnumvariant;
-  iValue        : Cardinal;
+  TempObj: OleVariant;  
+  oEnum: IEnumvariant;
+  iValue: Cardinal;
 begin                
   FSWbemLocator := CoSWbemLocator.Create;
-  FWMIService   := FSWbemLocator.ConnectServer(WbemComputer, 'root\CIMV2', WbemUser, WbemPassword, '', '', 0, nil);
-  FWbemObjectSet:= FWMIService.ExecQuery('SELECT * FROM Win32_DiskDrive','WQL', wbemFlagForwardOnly, nil);
-  oEnum         := IUnknown(FWbemObjectSet._NewEnum) as IEnumVariant;
+  FWMIService := FSWbemLocator.ConnectServer(WbemComputer, 'root\CIMV2', WbemUser, WbemPassword, '', '', 0, nil);
+  FWbemObjectSet := FWMIService.ExecQuery('SELECT * FROM Win32_DiskDrive','WQL', wbemFlagForwardOnly, nil);
+  oEnum := IUnknown(FWbemObjectSet._NewEnum) as IEnumVariant;
   while oEnum.Next(1, TempObj, iValue) = 0 do
   begin
-    FWbemObject     := IUnknown(TempObj) as ISWBemObject;
-    FWbemPropertySet:= FWbemObject.Properties_;
+    FWbemObject := IUnknown(TempObj) as ISWBemObject;
+    FWbemPropertySet := FWbemObject.Properties_;
   
     Writeln(Format('DeviceID    %s',[String(FWbemPropertySet.Item('DeviceID', 0).Get_Value)]));// String
     Writeln(Format('Name        %s',[String(FWbemPropertySet.Item('Name', 0).Get_Value)]));// String
@@ -179,13 +175,13 @@ const
  type
     PCOAUTHIDENTITY    = ^TCOAUTHIDENTITY;
     _COAUTHIDENTITY    = Record
-                          User           : PChar;
-                          UserLength     : ULONG;
-                          Domain         : PChar;
-                          DomainLength   : ULONG;
-                          Password       : PChar;
-                          PassWordLength : ULONG;
-                          Flags          : ULONG;
+                          User: PChar;
+                          UserLength: ULONG;
+                          Domain: PChar;
+                          DomainLength: ULONG;
+                          Password: PChar;
+                          PassWordLength: ULONG;
+                          Flags: ULONG;
                           End;
 
    COAUTHIDENTITY      = _COAUTHIDENTITY;
@@ -195,51 +191,46 @@ const
 
 function GetExtendedErrorInfo(hresErr: HRESULT):Boolean;
 var
- pStatus    : IWbemStatusCodeText;
- hres       : HRESULT;
+ pStatus: IWbemStatusCodeText;
+ hres: HRESULT;
  MessageText: WideString;
 begin
-  Result:=False;
-    hres := CoCreateInstance(CLSID_WbemStatusCodeText, nil, CLSCTX_INPROC_SERVER, IID_IWbemStatusCodeText, pStatus);
-    if (hres = S_OK) then
-    begin
-     hres := pStatus.GetErrorCodeText(hresErr, 0, 0, MessageText);
-     if(hres <> S_OK) then
-       MessageText := 'Get last error failed';
-
-     Result:=(hres = S_OK);
+  Result := False;
+  hres := CoCreateInstance(CLSID_WbemStatusCodeText, nil, CLSCTX_INPROC_SERVER, IID_IWbemStatusCodeText, pStatus);
+  if (hres = S_OK) then
+  begin
+    hres := pStatus.GetErrorCodeText(hresErr, 0, 0, MessageText);
+    if (hres <> S_OK) then
+      MessageText := 'Get last error failed';
+     Result := (hres = S_OK);
      if Result then
-      Writeln(Format( 'ErrorCode %x Description %s',[hresErr,MessageText]));
-    end;
+       Writeln(Format( 'ErrorCode %x Description %s',[hresErr,MessageText]));
+   end;
 end;
-    
-	
-
 	
 // The Win32_DiskDrive class represents a physical disk drive as seen by a computer running the Win32 operating system. Any interface to a Win32 physical disk drive is a descendent (or member) of this class. The features of the disk drive seen through this object correspond to the logical and management characteristics of the drive. In some cases, this may not reflect the actual physical characteristics of the device. Any object based on another logical device would not be a member of this class.
 // Example: IDE Fixed Disk.
 
 procedure  GetWin32_DiskDriveInfo;
 const
-  WbemUser            ='';
-  WbemPassword        ='';
-  WbemComputer        ='localhost';
-  WbemLocale          ='';
-  WbemAuthority       ='kERBEROS:'+WbemComputer;
+  WbemUser = '';
+  WbemPassword = '';
+  WbemComputer = 'localhost';
+  WbemLocale = '';
+  WbemAuthority = 'kERBEROS:'+WbemComputer;
 var
-  FWbemLocator         : IWbemLocator;
-  FWbemServices        : IWbemServices;
-  FUnsecuredApartment  : IUnsecuredApartment;
-  ppEnum               : IEnumWbemClassObject;
-  apObjects            : IWbemClassObject;
-  puReturned           : ULONG;
-  pVal                 : OleVariant;
-  pType                : Integer;
-  plFlavor             : Integer;
-
-  OpResult             : HRESULT;
-  LocalConnection      : Boolean;
-  AuthInfo             : TCOAUTHIDENTITY;  
+  FWbemLocator: IWbemLocator;
+  FWbemServices: IWbemServices;
+  FUnsecuredApartment: IUnsecuredApartment;
+  ppEnum: IEnumWbemClassObject;
+  apObjects: IWbemClassObject;
+  puReturned: ULONG;
+  pVal: OleVariant;
+  pType: Integer;
+  plFlavor: Integer;
+  OpResult: HRESULT;
+  LocalConnection: Boolean;
+  AuthInfo: TCOAUTHIDENTITY;  
 begin
 //Setting Authentication Using C++
 //http://msdn.microsoft.com/en-us/library/aa393608%28v=vs.85%29.aspx
@@ -249,37 +240,35 @@ begin
   ZeroMemory(@AuthInfo, 0);
   with AuthInfo do
   begin
-    User           := PChar(WbemUser);
-    UserLength     := Length(WbemUser);
-    Domain         := '';
-    DomainLength   := 0;
-    Password       := PChar(WbemPassword);
+    User := PChar(WbemUser);
+    UserLength := Length(WbemUser);
+    Domain := '';
+    DomainLength := 0;
+    Password := PChar(WbemPassword);
     PasswordLength := Length(WbemPassword);
     {$IFDEF UNICODE}
-    Flags          := SEC_WINNT_AUTH_IDENTITY_UNICODE;
+    Flags := SEC_WINNT_AUTH_IDENTITY_UNICODE;
     {$ELSE}
-    Flags          := SEC_WINNT_AUTH_IDENTITY_ANSI;
+    Flags := SEC_WINNT_AUTH_IDENTITY_ANSI;
     {$ENDIF}
   end;
 
-  LocalConnection:=(WbemComputer='') or (CompareText(WbemComputer,'localhost')=0);
+  LocalConnection := (WbemComputer = '') or (CompareText(WbemComputer, 'localhost') = 0);
   if LocalConnection then
-   if Failed(CoInitializeSecurity(nil, -1, nil, nil, RPC_C_AUTHN_LEVEL_DEFAULT, RPC_C_IMP_LEVEL_IMPERSONATE, nil, EOAC_NONE, nil)) then Exit
-   else
+    if Failed(CoInitializeSecurity(nil, -1, nil, nil, RPC_C_AUTHN_LEVEL_DEFAULT, RPC_C_IMP_LEVEL_IMPERSONATE, nil, EOAC_NONE, nil)) then Exit
+    else
   else
-   if Failed(CoInitializeSecurity(nil, -1, nil, nil, RPC_C_AUTHN_LEVEL_DEFAULT, RPC_C_IMP_LEVEL_IDENTIFY, nil, EOAC_NONE, nil)) then Exit;
+    if Failed(CoInitializeSecurity(nil, -1, nil, nil, RPC_C_AUTHN_LEVEL_DEFAULT, RPC_C_IMP_LEVEL_IDENTIFY, nil, EOAC_NONE, nil)) then Exit;
 
-
-  OpResult:=CoCreateInstance(CLSID_WbemLocator, nil, CLSCTX_INPROC_SERVER, IID_IWbemLocator, FWbemLocator);
+  OpResult := CoCreateInstance(CLSID_WbemLocator, nil, CLSCTX_INPROC_SERVER, IID_IWbemLocator, FWbemLocator);
   if Succeeded(OpResult) then
   begin
     try
       Writeln('Connecting to the WMI Service');
       if LocalConnection then
-        OpResult:=FWbemLocator.ConnectServer(Format('\\%s\root\CIMV2',[WbemComputer]), WbemUser, WbemPassword, WbemLocale,  WBEM_FLAG_CONNECT_USE_MAX_WAIT, '', nil, FWbemServices)
+        OpResult := FWbemLocator.ConnectServer(Format('\\%s\root\CIMV2',[WbemComputer]), WbemUser, WbemPassword, WbemLocale,  WBEM_FLAG_CONNECT_USE_MAX_WAIT, '', nil, FWbemServices)
       else
-        OpResult:=FWbemLocator.ConnectServer(Format('\\%s\root\CIMV2',[WbemComputer]), WbemUser, WbemPassword, WbemLocale,  WBEM_FLAG_CONNECT_USE_MAX_WAIT, '', nil, FWbemServices);
-
+        OpResult := FWbemLocator.ConnectServer(Format('\\%s\root\CIMV2',[WbemComputer]), WbemUser, WbemPassword, WbemLocale,  WBEM_FLAG_CONNECT_USE_MAX_WAIT, '', nil, FWbemServices);
 
       if Succeeded(OpResult) then
       begin
@@ -304,20 +293,18 @@ begin
 
                while (ppEnum.Next(WBEM_INFINITE, 1, apObjects, puReturned)=0) do
                begin
-               apObjects.Get('DeviceID', 0, pVal, pType, plFlavor);// String
-               Writeln(Format('DeviceID    %s',[String(pVal)]));//String
-               VarClear(pVal);
+                 apObjects.Get('DeviceID', 0, pVal, pType, plFlavor);// String
+                 Writeln(Format('DeviceID    %s',[String(pVal)]));//String
+                 VarClear(pVal);
 
-               apObjects.Get('Name', 0, pVal, pType, plFlavor);// String
-               Writeln(Format('Name        %s',[String(pVal)]));//String
-               VarClear(pVal);
-
-
+                 apObjects.Get('Name', 0, pVal, pType, plFlavor);// String
+                 Writeln(Format('Name        %s',[String(pVal)]));//String
+                 VarClear(pVal);
                end;
             end
             else
             if not GetExtendedErrorInfo(OpResult) then
-            Writeln(Format('Error executing WQL sentence %x',[OpResult]));
+              Writeln(Format('Error executing WQL sentence %x',[OpResult]));
           finally
             FUnsecuredApartment := nil;
           end;
@@ -327,7 +314,7 @@ begin
       end
       else
         if not GetExtendedErrorInfo(OpResult) then
-        Writeln(Format('Error Connecting to the Server %x',[OpResult]));
+          Writeln(Format('Error Connecting to the Server %x',[OpResult]));
     finally
       FWbemLocator := nil;
     end;
@@ -335,9 +322,7 @@ begin
   else
    if not GetExtendedErrorInfo(OpResult) then
      Writeln(Format('Failed to create IWbemLocator object %x',[OpResult]));
-
 end;
-
 
 begin
  try
@@ -348,8 +333,8 @@ begin
       CoUninitialize;
     end;
  except
-    on E:Exception do
-        Writeln(E.Classname, ':', E.Message);
+   on E:Exception do
+     Writeln(E.Classname, ':', E.Message);
  end;
  Writeln('Press Enter to exit');
  Readln;      
